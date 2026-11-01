@@ -25,21 +25,21 @@ namespace {
     };
 }
 
-time_type game_loop::_checked_frames_per_second(const frames_per_second a) {
-    if (!(a.value >= 0) || !std::isfinite(a.value))
+time_type game_loop::_checked_frames_per_second(const frames_per_second aFramesPerSecond) {
+    if (!(aFramesPerSecond.value >= 0) || !std::isfinite(aFramesPerSecond.value))
         throw exception("game_loop: frames per second must be a finite, non-negative "
             "number; frames_per_second::uncapped() removes the cap. Was "
-            + std::to_string(a.value));
+            + std::to_string(aFramesPerSecond.value));
 
-    return a.value;
+    return aFramesPerSecond.value;
 }
 
-time_type game_loop::_checked_time_scale(const time_type a) {
-    if (!(a >= 0) || !std::isfinite(a))
+time_type game_loop::_checked_time_scale(const time_type aTimeScale) {
+    if (!(aTimeScale >= 0) || !std::isfinite(aTimeScale))
         throw exception("game_loop: time scale must be a finite, non-negative number; "
-            "game_loop::PAUSED stops the simulation. Was " + std::to_string(a));
+            "game_loop::PAUSED stops the simulation. Was " + std::to_string(aTimeScale));
 
-    return a;
+    return aTimeScale;
 }
 
 game_loop::game_loop(const frames_per_second aMaximumFramesPerSecond,

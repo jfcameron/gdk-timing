@@ -3,16 +3,25 @@
 #ifndef GDK_TIMING_EXCEPTION_H
 #define GDK_TIMING_EXCEPTION_H
 
-#include <stdexcept>
+#include <exception>
+#include <memory>
 #include <string>
 
 namespace gdk::timing {
     /// \brief root exception type for this library
-    class exception final : public std::runtime_error {
+    class exception final : public std::exception {
+        std::shared_ptr<const std::string> m_pWhat;
+
     public:
         explicit exception(const std::string &aWhat)
-        : std::runtime_error(aWhat)
+        : m_pWhat(std::make_shared<const std::string>(aWhat))
         {}
+
+        exception(const exception &aOther) noexcept = default;
+
+        exception &operator=(const exception &aOther) noexcept = default;
+
+        const char *what() const noexcept override { return m_pWhat->c_str(); }
     };
 }
 

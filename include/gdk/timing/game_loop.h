@@ -149,9 +149,9 @@ namespace gdk::timing {
         ~game_loop() = default;
 
     private:
-        [[nodiscard]] static time_type _checked_frames_per_second(const frames_per_second a);
+        [[nodiscard]] static time_type _checked_frames_per_second(const frames_per_second aFramesPerSecond);
 
-        [[nodiscard]] static time_type _checked_time_scale(const time_type a);
+        [[nodiscard]] static time_type _checked_time_scale(const time_type aTimeScale);
 
         std::atomic<time_type> m_MaximumFramesPerSecond;
 

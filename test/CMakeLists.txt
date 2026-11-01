@@ -6,6 +6,7 @@ jfc_add_tests(
     C++_STANDARD 20
 
     TEST_SOURCE_FILES
+        "${CMAKE_CURRENT_LIST_DIR}/exception_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/game_loop_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/fixed_step_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/rate_types_test.cpp"
